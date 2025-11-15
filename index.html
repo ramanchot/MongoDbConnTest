@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MongoDB Test</title>
+</head>
+<body>
+  <h2>MongoDB Test on Vercel</h2>
+  <button id="testBtn">Test Connection</button>
+  <div id="result"></div>
+
+  <script>
+    document.getElementById("testBtn").addEventListener("click", async () => {
+      const resultDiv = document.getElementById("result");
+      resultDiv.textContent = "Testing connection...";
+
+      try {
+        const res = await fetch("/api/test");
+        const data = await res.json();
+
+        if (data.success) {
+          resultDiv.textContent = `MongoDB connected! Documents in collection: ${data.count}`;
+        } else {
+          resultDiv.textContent = `Error: ${data.error}`;
+        }
+      } catch (err) {
+        resultDiv.textContent = `Request failed: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
